@@ -66,17 +66,17 @@ agent = create_agent(
 )
 
 
-def text_of(content) -> str:
-    """Extract text from content, whether it is a string or a list of content blocks."""
+def text_of(content):
+    """Extract and combine text from string or list-based content."""
     if isinstance(content, str):
         return content
 
-    result = ""
-    for item in content:
-        if isinstance(item, dict):
-            result = result + item.get("text", "")
+    return "".join(
+        b.get("text", "")  # Extract text from each content block
+        for b in content
+        if isinstance(b, dict)  # Use only dict (skip other types)
+    )
 
-    return result
 
               
 def show_todos(todos):
@@ -101,3 +101,5 @@ def show_todos(todos):
         print(f"{color}{icons[item['status']]} {item['content']}{RESET}")
 
     print()  # Add an empty line after the todo list
+
+
